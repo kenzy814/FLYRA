@@ -1,0 +1,285 @@
+:root {
+  --blue: #2d66e8;
+  --ink: #13213d;
+  --muted: #718096;
+  --line: #e2e7ef;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+nav {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(28px, calc((100% - 1040px) / 2));
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #2866e5;
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.brand span:first-child {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: #fff;
+  font-size: 16px;
+  background: linear-gradient(135deg, #2cc9d3, #2882df);
+  border-radius: 9px;
+}
+main {
+  width: min(94vw, 760px);
+  margin: 20px auto 70px;
+}
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #6d7d93;
+  font-size: 14px;
+  text-decoration: none;
+}
+.flight-chip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 2px 6px #10213d0a;
+}
+.chip-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #3573ec;
+  font-size: 18px;
+  background: #edf3ff;
+  border-radius: 10px;
+}
+.chip-id {
+  font-size: 16px;
+  font-weight: 800;
+}
+.chip-meta {
+  display: block;
+  margin-top: 3px;
+  color: #8a96a6;
+  font-size: 12px;
+}
+.book-card {
+  margin-bottom: 22px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 2px 6px #10213d0a;
+}
+.card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.card-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.card-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.add-btn {
+  padding: 9px 16px;
+  color: #2867e8;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #c9d8f6;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.add-btn:hover {
+  background: #f2f6ff;
+}
+.p-card {
+  margin-top: 16px;
+  padding: 18px;
+  background: #fbfcff;
+  border: 1px solid #e6ebf3;
+  border-radius: 11px;
+}
+.p-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 14px;
+  color: #2867e8;
+  font-size: 14px;
+  font-weight: 700;
+}
+.p-head svg {
+  width: 16px;
+  height: 16px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.f-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.f-field > span:first-child {
+  color: #33445e;
+}
+.req {
+  color: #ef5461;
+}
+.in-wrap {
+  position: relative;
+}
+.in-wrap svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #9ba8ba;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.f-field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px 0 36px;
+  color: var(--ink);
+  font: 14px inherit;
+  background: #fff;
+  border: 1px solid #cfd7e2;
+  border-radius: 9px;
+  outline: 0;
+  transition: 0.2s;
+}
+.f-field input::placeholder {
+  color: #a6b0c0;
+}
+.f-field input:focus {
+  border-color: #4d84f1;
+  box-shadow: 0 0 0 3px #2860df16;
+}
+.pay-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.pay-btn {
+  padding: 14px 26px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--blue);
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #2860df30;
+  transition: 0.2s;
+}
+.pay-btn:hover {
+  background: #1f56d5;
+  transform: translateY(-1px);
+}
+.book-msg {
+  display: none;
+  margin-top: 14px;
+  color: #139567;
+  font-size: 14px;
+  text-align: right;
+}
+/* Dark mode */
+body.dark {
+  --ink: #e8efff;
+  --muted: #aebbd2;
+  --line: #293852;
+  background: #0c1423;
+}
+body.dark nav {
+  background: #121d30;
+  border-bottom-color: #293852;
+}
+body.dark .flight-chip,
+body.dark .book-card {
+  background: #121d30;
+  border-color: #293852;
+}
+body.dark .p-card {
+  background: #131f34;
+  border-color: #2a3a56;
+}
+body.dark .f-field input {
+  color: #e8efff;
+  background: #17233a;
+  border-color: #34455f;
+}
+body.dark .f-field input::placeholder {
+  color: #6c7d97;
+}
+body.dark .add-btn {
+  color: #8fb4ff;
+  background: #131f34;
+  border-color: #34455f;
+}
+body.dark .back {
+  color: #8fa0bc;
+}
+/* RTL */
+body.rtl {
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+body.rtl .in-wrap svg {
+  left: auto;
+  right: 12px;
+}
+body.rtl .f-field input {
+  padding: 0 36px 0 13px;
+}
+body.rtl .card-head,
+body.rtl .p-head {
+  flex-direction: row-reverse;
+}
+body.rtl .pay-row {
+  justify-content: flex-start;
+}
+body.rtl .book-msg {
+  text-align: left;
+}
+@media (max-width: 600px) {
+  main {
+    width: 92vw;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .book-card {
+    padding: 18px;
+  }
+}

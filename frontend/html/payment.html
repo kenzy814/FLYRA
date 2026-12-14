@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment | Flyra</title>
+    <link rel="stylesheet" href="../css/payment.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="../index.html" class="brand"
+        ><span>✈</span><span data-i18n="brand">Flyra</span></a
+      >
+      <div style="margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px;font-weight:600">
+        <a href="my-bookings.html" data-i18n="myBookings" style="color:inherit;text-decoration:none">My Bookings</a>
+        <a class="sign-in" href="user/login.html" data-i18n="signIn" style="color:#2d66e8;text-decoration:none">Sign In</a>
+      </div>
+    </nav>
+    <main>
+      <a class="back" href="booking.html" id="backLink"
+        >← &nbsp;<span data-i18n="backToPassenger"
+          >Back to Passenger Info</span
+        ></a
+      >
+
+      <div class="pay-layout">
+        <section class="pay-card">
+          <h2 data-i18n="paymentMethod">Payment Method</h2>
+          <p class="pay-sub" data-i18n="choosePay">
+            Choose how you want to pay
+          </p>
+
+          <div class="methods">
+            <button class="method selected" type="button" data-method="card">
+              <span class="m-icon">💳</span>
+              <span data-i18n="creditCard">Credit Card</span>
+            </button>
+            <button class="method" type="button" data-method="paypal">
+              <span class="m-icon">🅿️</span>
+              <span>PayPal</span>
+            </button>
+            <button class="method" type="button" data-method="bank">
+              <span class="m-icon">🏦</span>
+              <span data-i18n="bankTransfer">Bank Transfer</span>
+            </button>
+          </div>
+
+          <form id="cardForm">
+            <label class="f-field"
+              ><span
+                ><span data-i18n="cardNumber">Card Number</span>
+                <b class="req">*</b></span
+              >
+              <span class="in-wrap"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="1" y="4" width="22" height="16" rx="2" />
+                  <path d="M1 10h22" /></svg
+                ><input
+                  id="cardNumber"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="1234 5678 9012 3456"
+                  required
+              /></span>
+            </label>
+            <label class="f-field"
+              ><span
+                ><span data-i18n="cardHolder">Card Holder Name</span>
+                <b class="req">*</b></span
+              >
+              <input
+                id="cardHolder"
+                type="text"
+                placeholder="JOHN DOE"
+                required
+              />
+            </label>
+            <div class="two-col">
+              <label class="f-field"
+                ><span
+                  ><span data-i18n="expiry">Expiry Date</span>
+                  <b class="req">*</b></span
+                >
+                <input id="expiry" type="text" placeholder="MM/YY" required />
+              </label>
+              <label class="f-field"
+                ><span
+                  ><span data-i18n="cvv">CVV</span> <b class="req">*</b></span
+                >
+                <input
+                  id="cvv"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="123"
+                  required
+                />
+              </label>
+            </div>
+          </form>
+
+          <p class="secure">
+            🔒
+            <span data-i18n="secureNote"
+              >Your payment is secured with 256-bit SSL encryption</span
+            >
+          </p>
+        </section>
+
+        <aside class="summary">
+          <h3 data-i18n="bookingSummary">Booking Summary</h3>
+          <div class="sum-flight" id="sumFlight"></div>
+          <div class="sum-rows">
+            <div class="row">
+              <span data-i18n="passengers">Passengers</span><b id="sumPax">1</b>
+            </div>
+            <div class="row">
+              <span data-i18n="baseFare">Base Fare</span><b id="sumFare">$0</b>
+            </div>
+            <div class="row">
+              <span data-i18n="taxes">Taxes (10%)</span><b id="sumTax">$0</b>
+            </div>
+          </div>
+          <div class="row total">
+            <span data-i18n="total">Total</span><b id="sumTotal">$0</b>
+          </div>
+          <button class="pay-btn" type="button" id="payBtn">
+            <span data-i18n="payNow">Pay</span> <b id="payAmount">$0</b>
+          </button>
+          <p class="pay-msg" id="payMsg"></p>
+        </aside>
+      </div>
+    </main>
+    <script src="../js/ui.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/payment.js"></script>
+  </body>
+</html>

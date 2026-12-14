@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings | Flyra</title>
+    <link rel="stylesheet" href="../css/my-bookings.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="../index.html" class="brand"
+        ><span>✈</span><span data-i18n="brand">Flyra</span></a
+      >
+      <div>
+        <a href="search-flights.html" data-i18n="searchFlights"
+          >Search Flights</a
+        >
+        <a class="sign-in" href="user/login.html" data-i18n="signIn">Sign In</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+        >
+          <span aria-hidden="true">☾</span>
+        </button>
+        <button class="lang-toggle" type="button" aria-label="Switch language">
+          ع
+        </button>
+      </div>
+    </nav>
+    <main>
+      <h1 data-i18n="myBookingsTitle">My Bookings</h1>
+      <p class="sub" data-i18n="myBookingsDesc">
+        All your booked flights in one place
+      </p>
+      <div id="bookingsList"></div>
+      <div class="empty" id="emptyState" style="display: none">
+        <span class="empty-icon">🎟</span>
+        <h2 data-i18n="noBookings">No bookings yet</h2>
+        <p data-i18n="noBookingsDesc">
+          When you book a flight it will appear here.
+        </p>
+        <a class="btn primary" href="search-flights.html"
+          ><span data-i18n="searchFlights">Search Flights</span> →</a
+        >
+      </div>
+    </main>
+    <script src="../js/ui.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/my-bookings.js"></script>
+  </body>
+</html>

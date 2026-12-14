@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flyra — Fly Smarter</title>
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-brand" href="index.html">
+      <span class="nav-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1L11 12l-2 3H6l-1 1 3 2 2 3 1-1v-3l3-2 3.7 7.3c.3.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1Z"/></svg>
+      </span>
+      Flyra
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="mainNav">
+      <li><a href="index.html" data-i18n="home">Home</a></li>
+      <li><a href="html/search-flights.html" data-i18n="searchFlights">Search Flights</a></li>
+      <li><a href="html/my-bookings.html" data-i18n="myBookings">My Bookings</a></li>
+      <li><a href="#features" data-i18n="features">Features</a></li>
+      <li><a href="#routes" data-i18n="routes">Routes</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span aria-hidden="true">☾</span></button>
+      <button class="lang-toggle nav-lang" type="button" aria-label="Switch language">ع</button>
+      <button class="btn-dashboard" type="button" data-scroll-to="routes" data-i18n="dashboard">Dashboard</button>
+      <a class="btn-signout" href="html/user/login.html" data-i18n="signIn">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1L11 12l-2 3H6l-1 1 3 2 2 3 1-1v-3l3-2 3.7 7.3c.3.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1Z"/></svg>
+        <span data-i18n="heroBadge">Middle East &amp; European Routes</span>
+      </span>
+      <h1><span data-i18n="heroTitle1">Fly smarter.</span><br><span data-i18n="heroTitle2">Book your next</span><br><span data-i18n="heroTitle3">journey with Flyra.</span></h1>
+      <p class="hero-desc" data-i18n="heroDesc">Search hundreds of flights, compare fares, and book instantly. Real-time flight tracking, seamless booking, and 24/7 support.</p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" href="html/search-flights.html"><span data-i18n="searchFlightsBtn">Search Flights</span> <span>→</span></a>
+        <a class="btn-hero-secondary" href="html/user/register.html" data-i18n="createAccount">Create Account</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="hero-card-dots"><span></span><span></span><span></span></div>
+        <span class="hero-card-title" data-i18n="popularFlights">Popular Flights</span>
+      </div>
+      <div class="hero-card-list" id="heroFlights"></div>
+    </div>
+  </section>
+
+  <!-- Why Flyra -->
+  <section class="features-section" id="features">
+    <span class="section-label" data-i18n="whyFlyra">Why Flyra?</span>
+    <h2 class="section-title"><span data-i18n="featuresTitle1">Everything you need</span><br><span data-i18n="featuresTitle2">to fly with confidence</span></h2>
+    <p class="section-desc" data-i18n="featuresDesc">One platform for searching, booking, and managing your flights</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3 data-i18n="smartSearch">Smart Flight Search</h3>
+        <p data-i18n="smartSearchDesc">Search and filter hundreds of flights by price, duration, airline, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon booking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3 data-i18n="instantBooking">Instant Booking</h3>
+        <p data-i18n="instantBookingDesc">Book flights in seconds with our seamless, secure booking process.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon tracking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1L11 12l-2 3H6l-1 1 3 2 2 3 1-1v-3l3-2 3.7 7.3c.3.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1Z"/></svg>
+        </div>
+        <h3 data-i18n="flightTracking">Flight Tracking</h3>
+        <p data-i18n="flightTrackingDesc">Track your flight status in real-time — from boarding to arrival.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon payments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        </div>
+        <h3 data-i18n="securePayments">Secure Payments</h3>
+        <p data-i18n="securePaymentsDesc">Your payments are protected with industry-standard encryption.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon support">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 18.72a9.1 9.1 0 0 0 3.74-7.6C21.74 5.6 17.34 1.5 12 1.5S2.26 5.6 2.26 11.12a9.1 9.1 0 0 0 3.74 7.6"/><circle cx="12" cy="12" r="4"/><path d="M12 8v0M12 16v0"/></svg>
+        </div>
+        <h3 data-i18n="support247">24/7 Support</h3>
+        <p data-i18n="support247Desc">Our Flyra Assistant and support team are available around the clock.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon global">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+        </div>
+        <h3 data-i18n="globalDest">Global Destinations</h3>
+        <p data-i18n="globalDestDesc">Fly to dozens of cities across the Middle East and Europe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section class="routes-section" id="routes">
+    <span class="section-label" data-i18n="popularRoutes">Popular Routes</span>
+    <h2 class="section-title" data-i18n="trending">Trending destinations</h2>
+    <p class="section-desc" data-i18n="trendingDesc">Find the best fares on our most popular routes</p>
+    <div class="routes-grid" id="routesGrid"></div>
+  </section>
+
+  <section class="how-section" id="how-it-works">
+    <span class="section-label" data-i18n="howItWorks">How it works</span>
+    <h2 class="section-title" data-i18n="howTitle">From search to takeoff in 6 simple steps</h2>
+    <div class="steps-grid">
+      <article class="step-card"><span class="step-icon blue">⌕</span><span class="step-number">01</span><h3 data-i18n="searchFlightsStep">Search Flights</h3><p data-i18n="searchFlightsStepDesc">Enter your origin, destination, and dates to find available flights.</p></article>
+      <article class="step-card"><span class="step-icon teal">✈</span><span class="step-number">02</span><h3 data-i18n="chooseFlight">Choose Your Flight</h3><p data-i18n="chooseFlightDesc">Compare prices, durations, and airlines to pick the perfect flight.</p></article>
+      <article class="step-card"><span class="step-icon green">♙</span><span class="step-number">03</span><h3 data-i18n="addPassengers">Add Passengers</h3><p data-i18n="addPassengersDesc">Enter passenger details and select your seats.</p></article>
+      <article class="step-card"><span class="step-icon orange">♢</span><span class="step-number">04</span><h3 data-i18n="paySecurely">Pay Securely</h3><p data-i18n="paySecurelyDesc">Complete your booking with our secure payment system.</p></article>
+      <article class="step-card"><span class="step-icon blue">✓</span><span class="step-number">05</span><h3 data-i18n="getConfirmation">Get Confirmation</h3><p data-i18n="getConfirmationDesc">Receive your booking confirmation and e-ticket instantly.</p></article>
+      <article class="step-card"><span class="step-icon teal">♧</span><span class="step-number">06</span><h3 data-i18n="trackFlight">Track Your Flight</h3><p data-i18n="trackFlightDesc">Get real-time updates on your flight status and gate changes.</p></article>
+    </div>
+  </section>
+
+  <section class="stats-section" aria-label="Flyra statistics">
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-icon">✈</span><strong>500+</strong><span data-i18n="dailyFlights">Daily Flights</span></div>
+      <div class="stat"><span class="stat-icon">◎</span><strong>50+</strong><span data-i18n="destinations">Destinations</span></div>
+      <div class="stat"><span class="stat-icon">♙</span><strong>100K+</strong><span data-i18n="happyTravelers">Happy Travelers</span></div>
+      <div class="stat"><span class="stat-icon">☆</span><strong>4.9</strong><span data-i18n="avgRating">Average Rating</span></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-card"><h2 data-i18n="readyTakeoff">Ready to take off?</h2><p><span data-i18n="ctaDesc1">Join thousands of travelers who book</span><br><span data-i18n="ctaDesc2">their flights with Flyra every day.</span></p><div class="hero-actions"><a class="btn-hero-primary" href="html/search-flights.html"><span data-i18n="searchFlightsBtn">Search Flights</span> <span>→</span></a><a class="btn-hero-secondary" href="html/user/register.html" data-i18n="createFreeAccount">Create Free Account</a></div></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="nav-brand" href="index.html"><span class="nav-brand-icon">✈</span><span data-i18n="brand">Flyra</span></a><p data-i18n="footerTagline">Flyra — Airline Management &amp; Booking System. Search, book, and manage your flights with ease.</p></div>
+      <div><h3 data-i18n="platform">Platform</h3><a href="html/search-flights.html" data-i18n="searchFlights">Search Flights</a><a href="#features" data-i18n="features">Features</a><a href="#routes" data-i18n="popularRoutes">Popular Routes</a><a href="#how-it-works" data-i18n="howItWorks">How It Works</a></div>
+      <div><h3 data-i18n="account">Account</h3><a href="html/user/login.html" data-i18n="signIn">Sign In</a><a href="html/user/register.html" data-i18n="createAccount">Create Account</a><a href="html/user/forgot-password.html" data-i18n="forgotPassword">Forgot Password</a></div>
+      <div><h3 data-i18n="company">Company</h3><a href="#features" data-i18n="aboutUs">About Us</a><a href="#" data-i18n="privacyPolicy">Privacy Policy</a><a href="#" data-i18n="termsOfService">Terms of Service</a></div>
+    </div>
+    <div class="footer-bottom"><span data-i18n="rights">© 2026 Flyra. All rights reserved.</span><span data-i18n="airlineSystem">Airline Management &amp; Booking System</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking Confirmed | Flyra</title>
+    <link rel="stylesheet" href="../css/confirmation.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="../index.html" class="brand"
+        ><span>✈</span><span data-i18n="brand">Flyra</span></a
+      >
+      <div style="margin-left:auto;display:flex;gap:16px;align-items:center;font-size:14px;font-weight:600">
+        <a href="my-bookings.html" data-i18n="myBookings" style="color:inherit;text-decoration:none">My Bookings</a>
+        <a class="sign-in" href="user/login.html" data-i18n="signIn" style="color:#2d66e8;text-decoration:none">Sign In</a>
+      </div>
+    </nav>
+    <main>
+      <div class="check-wrap"><span class="check">✓</span></div>
+      <h1 data-i18n="confirmedTitle">Booking Confirmed!</h1>
+      <p class="sub" data-i18n="confirmedDesc">
+        Your flight has been successfully booked. A confirmation has been sent
+        to your email.
+      </p>
+
+      <section class="ticket">
+        <small data-i18n="bookingRef">BOOKING REFERENCE</small>
+        <strong class="ref" id="refCode">BK-0000</strong>
+        <div class="t-flight" id="tFlight"></div>
+        <div class="t-grid">
+          <div>
+            <small data-i18n="passengers">Passengers</small><b id="tPax">1</b>
+          </div>
+          <div>
+            <small data-i18n="gate">Gate / Terminal</small><b>C08 / T1</b>
+          </div>
+          <div>
+            <small data-i18n="aircraft">Aircraft</small><b id="tAircraft">—</b>
+          </div>
+          <div>
+            <small data-i18n="totalPaid">Total Paid</small
+            ><b class="paid" id="tTotal">$0</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <a class="btn primary" href="my-bookings.html"
+          >▦ &nbsp;<span data-i18n="viewBookings">View My Bookings</span></a
+        >
+        <button class="btn" type="button" id="downloadBtn">
+          ⤓ &nbsp;<span data-i18n="downloadTicket">Download Ticket</span>
+        </button>
+        <a class="btn link" href="../index.html"
+          >⌂ &nbsp;<span data-i18n="backHome">Back to Home</span></a
+        >
+      </div>
+    </main>
+    <script src="../js/ui.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/confirmation.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search flights | Flyra</title>
+  <link rel="stylesheet" href="../css/search.css">
+</head>
+<body>
+  <nav class="search-nav"><a href="../index.html" class="brand"><span>✈</span><span data-i18n="brand">Flyra</span></a><div><a href="my-bookings.html" data-i18n="myBookings">My Bookings</a><a class="sign-in" href="user/login.html" data-i18n="signIn">Sign In</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span aria-hidden="true">☾</span></button><button class="lang-toggle" type="button" aria-label="Switch language">ع</button></div></nav>
+  <main>
+    <section class="search-hero">
+      <span class="badge">✦ &nbsp;<span data-i18n="premiumBadge">Premium travel, redefined</span></span>
+      <h1 data-i18n="whereFly">Where would you like to fly?</h1>
+      <p><span data-i18n="searchHeroDesc1">Search hundreds of flights across the Middle East and Europe. Best fares,</span><br><span data-i18n="searchHeroDesc2">instant booking.</span></p>
+      <form class="search-form" id="searchForm">
+        <label><span data-i18n="from">From</span><select id="from"><option value="" data-i18n="anyOrigin">Any origin</option></select></label>
+        <button class="swap" type="button" aria-label="Swap locations">↓</button>
+        <label><span data-i18n="to">To</span><select id="to"><option value="" data-i18n="anyDestination">Any destination</option></select></label>
+        <label><span data-i18n="departureDate">Departure Date</span><input id="date" type="date" required></label>
+        <label><span data-i18n="passengers">Passengers</span><input type="number" min="1" value="1" aria-label="Passengers"></label>
+        <button class="search-button" type="submit" data-i18n="search">Search</button>
+        <div class="search-options"><label><input type="checkbox" checked> <span data-i18n="nonStopOnly">Non-stop only</span></label><label><input type="checkbox"> <span data-i18n="flexibleDates">Flexible dates</span></label></div>
+      </form>
+    </section>
+
+    <section class="results" id="results">
+      <div class="results-wrap"><section class="popular"><h2 data-i18n="popularRoutesSm">Popular Routes</h2><p data-i18n="trendingTravellers">Trending destinations our travellers love</p><div class="popular-grid" id="popularGrid"></div></section>
+      <div class="search-results-layout"><aside class="filters"><h3>⌕ &nbsp; <span data-i18n="filters">Filters</span></h3><label><span data-i18n="maxPrice">Max Price</span> <b id="priceValue">$1,000</b><input id="priceFilter" type="range" min="100" max="1000" value="1000"></label><label><span data-i18n="airline">Airline</span><select id="airlineFilter"><option value="" data-i18n="allAirlines">All airlines</option><option value="Flyra">Flyra</option></select></label><label class="filter-check"><input id="nonStopFilter" type="checkbox" checked> <span data-i18n="nonStopOnly">Non-stop only</span></label><button type="button" id="resetFilters" data-i18n="resetFilters">Reset all filters</button></aside>
+      <section class="available"><div class="section-top"><div><h2 id="resultCount" data-i18n="availableFlights">Available Flights</h2><p id="resultRoute" data-i18n="browseDepartures">Browse all upcoming departures</p></div><label class="sort-label"><span data-i18n="sortBy">Sort by</span> <select><option data-i18n="priceLowHigh">Price: Low to High</option><option data-i18n="shortestDuration">Shortest duration</option></select></label></div><div id="flightsList"></div></section></div></div>
+    </section>
+  </main>
+  
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

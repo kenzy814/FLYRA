@@ -1,0 +1,13 @@
+using FLYRA.DTOs.Notification; using FLYRA.Models; using FLYRA.Repositories.Interfaces; using FLYRA.Services.Interfaces; using Microsoft.EntityFrameworkCore;
+namespace FLYRA.Services;
+public class NotificationService : INotificationService
+{
+ private readonly IGenericRepository<Notification> _repo; private readonly IGenericRepository<Customer> _customers; private readonly IGenericRepository<Employee> _employees;
+ public NotificationService(IGenericRepository<Notification> repo,IGenericRepository<Customer> customers,IGenericRepository<Employee> employees){_repo=repo;_customers=customers;_employees=employees;}
+ public async Task<IEnumerable<NotificationResponseDto>> GetForCustomerAsync(int id){var rows=await _repo.Query().Where(n=>n.CustomerID==id).OrderByDescending(n=>n.CreatedAt).ToListAsync();return rows.Select(Map);}
+ public async Task<IEnumerable<NotificationResponseDto>> GetForEmployeeAsync(int id){var rows=await _repo.Query().Where(n=>n.EmployeeID==id).OrderByDescending(n=>n.CreatedAt).ToListAsync();return rows.Select(Map);}
+ public async Task<NotificationResponseDto> CreateAsync(NotificationCreateDto dto){if((dto.CustomerID.HasValue?1:0)+(dto.EmployeeID.HasValue?1:0)!=1)throw new ArgumentException("Exactly one recipient must be specified.");if(dto.CustomerID.HasValue&&await _customers.GetByIdAsync(dto.CustomerID.Value)==null)throw new KeyNotFoundException("Customer not found.");if(dto.EmployeeID.HasValue&&await _employees.GetByIdAsync(dto.EmployeeID.Value)==null)throw new KeyNotFoundException("Employee not found.");var n=new Notification{CustomerID=dto.CustomerID,EmployeeID=dto.EmployeeID,Title=dto.Title.Trim(),Message=dto.Message.Trim(),Channel=string.IsNullOrWhiteSpace(dto.Channel)?"InApp":dto.Channel,DeliveryStatus="Created",IsRead=false,CreatedAt=DateTime.UtcNow};await _repo.AddAsync(n);await _repo.SaveChangesAsync();return Map(n);}
+ public async Task MarkReadAsync(int id,int userId,string userType){var n=await _repo.GetByIdAsync(id)??throw new KeyNotFoundException("Notification not found.");if((userType=="Customer"&&n.CustomerID!=userId)||(userType!="Customer"&&n.EmployeeID!=userId))throw new UnauthorizedAccessException("You cannot access this notification.");n.IsRead=true;_repo.Update(n);await _repo.SaveChangesAsync();}
+ public async Task DeleteAsync(int id){var n=await _repo.GetByIdAsync(id)??throw new KeyNotFoundException("Notification not found.");_repo.Delete(n);await _repo.SaveChangesAsync();}
+ private static NotificationResponseDto Map(Notification n)=>new(){NotificationID=n.NotificationID,CustomerID=n.CustomerID,EmployeeID=n.EmployeeID,Title=n.Title,Message=n.Message,Channel=n.Channel,DeliveryStatus=n.DeliveryStatus,IsRead=n.IsRead,CreatedAt=n.CreatedAt};
+}

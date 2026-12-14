@@ -1,0 +1,424 @@
+{
+  "info": {
+    "name": "FLYRA Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Core backend API tests. Set baseUrl and tokens in a Postman environment."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7215"
+    },
+    {
+      "key": "customerToken",
+      "value": ""
+    },
+    {
+      "key": "employeeToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "bookingId",
+      "value": "1"
+    },
+    {
+      "key": "flightId",
+      "value": "1"
+    },
+    {
+      "key": "paymentId",
+      "value": "1"
+    },
+    {
+      "key": "passengerId",
+      "value": "1"
+    },
+    {
+      "key": "flightSeatId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Customer Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"fullName\": \"Test Customer\",\n  \"password\": \"StrongPassword123!\",\n  \"phoneNumber\": \"01000000000\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Auth/customer/register"
+          }
+        },
+        {
+          "name": "Customer Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json().data; if (data && data.token) pm.environment.set('customerToken', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"StrongPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Auth/customer/login"
+          }
+        },
+        {
+          "name": "Employee Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json().data; if (data && data.token) pm.environment.set('adminToken', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@flyra.local\",\n  \"password\": \"Use_A_Strong_Development_Password_123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Auth/employee/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flights",
+      "item": [
+        {
+          "name": "Search Flights (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/Flight/search?originCode=CAI&destinationCode=JED&departureDate=2026-12-20"
+          }
+        },
+        {
+          "name": "Get All Flights (Employee)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Flight"
+          }
+        },
+        {
+          "name": "Get Available Seats for Flight",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/FlightSeat/flight/{{flightId}}/available"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); if (body.data && body.data.length) pm.environment.set('flightSeatId', body.data[0].flightSeatID);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bookings and Payments",
+      "item": [
+        {
+          "name": "Create Booking (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerID\": 1,\n  \"flightID\": {{flightId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/Booking"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); if (body.bookingID) pm.environment.set('bookingId', body.bookingID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Passenger Profile (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Test Passenger\",\n  \"passportNumber\": \"P1234567\",\n  \"dateOfBirth\": \"1995-05-20T00:00:00\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Passenger"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); if (body.passengerID) pm.environment.set('passengerId', body.passengerID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Booking/mine"
+          }
+        },
+        {
+          "name": "Assign Passenger to Booking and Seat (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingID\": {{bookingId}},\n  \"passengerID\": {{passengerId}},\n  \"flightSeatID\": {{flightSeatId}},\n  \"passengerFare\": 0\n}"
+            },
+            "url": "{{baseUrl}}/api/BookingPassenger"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); if (body.flightSeatID) pm.environment.set('flightSeatId', body.flightSeatID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Booking Passengers (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/BookingPassenger/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Create Payment (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingID\": {{bookingId}},\n  \"amount\": 1000,\n  \"paymentMethod\": \"Card\",\n  \"transactionReference\": \"TEST-TRANSACTION-001\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Payment"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json(); if (body.paymentID) pm.environment.set('paymentId', body.paymentID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Payments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Payment/mine"
+          }
+        },
+        {
+          "name": "Finance Marks Payment Paid",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentStatus\": \"Paid\"\n}"
+            },
+            "url": "{{baseUrl}}/api/Payment/{{paymentId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Employee"
+          }
+        },
+        {
+          "name": "List Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Role"
+          }
+        },
+        {
+          "name": "List Permissions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Permission"
+          }
+        },
+        {
+          "name": "My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{customerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Notification/mine"
+          }
+        },
+        {
+          "name": "Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ActivityLog"
+          }
+        }
+      ]
+    }
+  ]
+}
